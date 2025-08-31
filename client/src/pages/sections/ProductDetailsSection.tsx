@@ -16,8 +16,48 @@ export const ProductDetailsSection = (): JSX.Element => {
 
   return (
     <div className="relative w-full bg-[#fbf9f6]">
-      <header className="flex items-center justify-between w-full max-w-[1360px] mx-auto px-10 py-[18px] h-[127px]">
-        <div className="flex items-center gap-8">
+      <header className="flex flex-col lg:flex-row items-center justify-between w-full max-w-[1360px] mx-auto px-4 lg:px-10 py-[18px] min-h-[127px] gap-4 lg:gap-0">
+        {/* Mobile Layout */}
+        <div className="flex lg:hidden items-center justify-between w-full">
+          <img
+            className="w-[150px] h-[72px]"
+            alt="New Zealand Honey Co. Logo"
+            src="/figmaAssets/link.svg"
+          />
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="w-9 h-9 p-0">
+              <img
+                className="w-9 h-9"
+                alt="UserIcon Account"
+                src="/figmaAssets/link-1.svg"
+              />
+            </Button>
+            <Button variant="ghost" size="icon" className="w-9 h-9 p-0">
+              <img
+                className="w-9 h-9"
+                alt="Search"
+                src="/figmaAssets/details-modal---details---slot---button-dialog---search.svg"
+              />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="w-9 h-9 p-0 relative"
+            >
+              <img
+                className="w-5 h-5"
+                alt="Shopping Cart"
+                src="/figmaAssets/svg-3.svg"
+              />
+              <Badge className="absolute -top-1 -right-1 w-[18px] h-[18px] rounded-[9px] bg-[#f1b434] text-[#313131] text-xs p-0 flex items-center justify-center [font-family:'Segoe_UI-Regular',Helvetica] font-normal">
+                0
+              </Badge>
+            </Button>
+          </div>
+        </div>
+
+        {/* Desktop Layout */}
+        <div className="hidden lg:flex items-center gap-8">
           <Button
             variant="outline"
             className="h-[41px] px-[21px] rounded-[50px] border-[#313131] bg-transparent hover:bg-[#313131] hover:text-white"
@@ -40,7 +80,7 @@ export const ProductDetailsSection = (): JSX.Element => {
           </nav>
         </div>
 
-        <div className="flex-1 flex justify-center">
+        <div className="hidden lg:flex flex-1 justify-center">
           <img
             className="w-[215px] h-[103px]"
             alt="New Zealand Honey Co. Logo"
@@ -48,7 +88,7 @@ export const ProductDetailsSection = (): JSX.Element => {
           />
         </div>
 
-        <div className="flex items-center">
+        <div className="hidden lg:flex items-center">
           <nav className="flex items-center">
             {rightNavItems.map((item, index) => (
               <a
